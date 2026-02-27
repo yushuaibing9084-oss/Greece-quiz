@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>希腊文明探索·答题闯关</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+:root {
+  --aegean: #0d2137;
+  --aegean-mid: #163352;
+  --aegean-light: #1e4a73;
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
+  --marble: #f5efe3;
+  --marble-dim: #d4c9b0;
+  --terra: #8b3a2a;
+  --olive: #4a6741;
+  --white: #ffffff;
+  --correct: #2d7a4a;
+  --wrong: #8b2020;
+}
+
+body {
+  background: var(--aegean);
+  font-family: 'Noto Serif SC', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--marble);
+}
+
+/* ===== SCREENS ===== */
+.screen { display:none; min-height:100vh; flex-direction:column; }
+.screen.active { display:flex; }
+
+/* ===== STARS BG ===== */
+.stars-bg {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(30,74,115,0.3) 0%, transparent 50%);
+}
+.stars-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(240,208,128,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 40%, rgba(240,208,128,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 10%, rgba(240,208,128,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 55%, rgba(240,208,128,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 25%, rgba(240,208,128,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 70%, rgba(240,208,128,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 85%, rgba(240,208,128,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 90%, rgba(240,208,128,0.5) 0%, transparent 100%);
+}
+
+/* ===== GREEK KEY BORDER ===== */
+.gkey { width:100%; height:10px; flex-shrink:0; }
+
+/* ===== HOME SCREEN ===== */
+#home {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.home-ornament {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; margin-bottom: 20px;
+}
+.orn-line { height:1px; width:50px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.orn-line.rev { background: linear-gradient(90deg, var(--gold), transparent); }
+.orn-diamond { width:6px; height:6px; background:var(--gold); transform:rotate(45deg); }
+
+.home-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: 5px;
+  color: var(--gold); opacity: 0.8;
+  margin-bottom: 16px;
+}
+
+.home-title {
+  font-family: 'Cinzel', serif;
+  font-size: 36px; font-weight: 900;
+  color: var(--marble);
+  line-height: 1.1;
+  text-shadow: 0 0 40px rgba(201,168,76,0.3);
+  margin-bottom: 8px;
+}
+
+.home-title-cn {
+  font-size: 16px; letter-spacing: 6px;
+  color: var(--marble-dim);
+  font-weight: 300;
+  margin-bottom: 28px;
+}
+
+.pillars-deco {
+  display: flex; justify-content: center; gap: 8px;
+  margin: 20px 0 28px;
+  opacity: 0.35;
+}
+.pillar {
+  width: 14px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, var(--marble) 0%, var(--marble-dim) 100%);
+}
+
+.home-desc {
+  font-size: 14px; line-height: 1.8;
+  color: rgba(245,239,227,0.65);
+  max-width: 300px; margin: 0 auto 32px;
+}
+
+.home-stats {
+  display: flex; gap: 0;
+  border: 1px solid rgba(201,168,76,0.2);
+  margin-bottom: 36px; max-width: 300px; width: 100%;
+}
+.home-stat {
+  flex: 1; padding: 14px 8px; text-align: center;
+  border-right: 1px solid rgba(201,168,76,0.2);
+}
+.home-stat:last-child { border-right: none; }
+.stat-n { font-family:'Cinzel',serif; font-size:22px; color:var(--gold); font-weight:700; }
+.stat-l { font-size:10px; color:rgba(245,239,227,0.45); letter-spacing:1px; margin-top:3px; }
+
+.btn-start {
+  background: linear-gradient(135deg, var(--gold) 0%, #a8832a 100%);
+  color: var(--aegean);
+  font-family: 'Cinzel', serif;
+  font-size: 15px; font-weight: 700;
+  letter-spacing: 3px;
+  border: none; border-radius: 2px;
+  padding: 16px 48px;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+  transition: transform 0.1s, box-shadow 0.1s;
+  position: relative; z-index: 1;
+}
+.btn-start:active { transform: scale(0.97); box-shadow: 0 2px 12px rgba(201,168,76,0.2); }
+
+.home-note {
+  margin-top: 20px;
+  font-size: 11px; color: rgba(245,239,227,0.3);
+  letter-spacing: 1px;
+}
+
+/* ===== LEVEL SELECT ===== */
+#levelSelect {
+  position: relative;
+  padding: 0 0 40px;
+}
+
+.screen-header {
+  padding: 20px 20px 16px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+  position: relative; z-index: 1;
+}
+
+.btn-back {
+  background: none; border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold); font-size: 16px;
+  width: 36px; height: 36px; border-radius: 2px;
+  cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.header-title {
+  font-family: 'Cinzel', serif;
+  font-size: 13px; letter-spacing: 3px; color: var(--marble);
+}
+
+.progress-summary {
+  margin: 0 20px;
+  padding: 16px;
+  background: rgba(201,168,76,0.06);
+  border: 1px solid rgba(201,168,76,0.15);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ps-label { font-size:12px; color:rgba(245,239,227,0.5); }
+.ps-value { font-family:'Cinzel',serif; font-size:18px; color:var(--gold); }
+
+.levels-grid {
+  padding: 16px 20px 0;
+  display: flex; flex-direction: column; gap: 10px;
+  position: relative; z-index: 1;
+}
+
+.level-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(201,168,76,0.15);
+  background: rgba(22,51,82,0.5);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  position: relative; overflow: hidden;
+}
+.level-card:active { background: rgba(201,168,76,0.1); }
+.level-card.locked { opacity: 0.45; cursor: not-allowed; }
+.level-card.completed { border-color: rgba(201,168,76,0.4); }
+.level-card.completed::after {
+  content: '✓';
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--gold); font-size: 16px;
+}
+
+.level-num {
+  font-family: 'Cinzel', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--gold); opacity: 0.6;
+  width: 32px; text-align: center; flex-shrink: 0;
+}
+.level-card.completed .level-num { opacity: 1; }
+
+.level-info { flex: 1; }
+.level-name { font-size:14px; color:var(--marble); font-weight:600; margin-bottom:3px; }
+.level-sub { font-size:11px; color:rgba(245,239,227,0.45); letter-spacing:1px; }
+
+.level-icon { font-size: 24px; flex-shrink: 0; }
+
+.level-stars {
+  display: flex; gap: 2px; flex-shrink: 0;
+}
+.star { font-size: 12px; }
+.star.filled { color: var(--gold); }
+.star.empty { color: rgba(201,168,76,0.2); }
+
+/* ===== QUIZ SCREEN ===== */
+#quiz {
+  position: relative;
+}
+
+.quiz-top {
+  padding: 16px 20px 12px;
+  display: flex; align-items: center; gap: 12px;
+  position: relative; z-index: 1;
+}
+
+.quiz-level-badge {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px;
+  color: var(--gold); background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 4px 10px; border-radius: 1px;
+}
+
+.quiz-progress-bar {
+  flex: 1; height: 3px;
+  background: rgba(201,168,76,0.15); border-radius: 2px; overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.quiz-q-count {
+  font-family:'Cinzel',serif; font-size:12px; color:var(--marble-dim);
+}
+
+.quiz-location {
+  padding: 0 20px 16px;
+  position: relative; z-index: 1;
+}
+.ql-icon { font-size: 28px; margin-bottom: 6px; }
+.ql-name { font-family:'Cinzel',serif; font-size:18px; color:var(--marble); margin-bottom:2px; }
+.ql-cn { font-size:11px; color:rgba(245,239,227,0.4); letter-spacing:3px; }
+
+.quiz-concept {
+  margin: 0 20px 16px;
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 5px 12px; border-radius: 1px;
+}
+.qc-dot { width:4px; height:4px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+.qc-text { font-size:11px; color:var(--gold); font-style:italic; }
+
+.question-box {
+  margin: 0 20px 20px;
+  padding: 20px;
+  background: rgba(30,74,115,0.25);
+  border: 1px solid rgba(201,168,76,0.12);
+  position: relative; z-index: 1;
+}
+.question-text {
+  font-size: 15px; line-height: 1.7;
+  color: var(--marble);
+}
+
+.options-list {
+  padding: 0 20px;
+  display: flex; flex-direction: column; gap: 10px;
+  position: relative; z-index: 1;
+}
+
+.option-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  background: rgba(22,51,82,0.6);
+  border: 1px solid rgba(201,168,76,0.18);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  text-align: left;
+}
+.option-btn:active:not(.disabled) { background: rgba(201,168,76,0.12); }
+.option-btn.disabled { cursor: not-allowed; }
+.option-btn.correct { background: rgba(45,122,74,0.25); border-color: rgba(45,122,74,0.6); }
+.option-btn.wrong { background: rgba(139,32,32,0.25); border-color: rgba(139,32,32,0.5); }
+
+.opt-letter {
+  font-family: 'Cinzel', serif; font-size: 13px;
+  color: var(--gold); opacity: 0.7;
+  width: 22px; flex-shrink: 0;
+}
+.option-btn.correct .opt-letter { color: #6edb9a; opacity: 1; }
+.option-btn.wrong .opt-letter { color: #e07070; opacity: 1; }
+
+.opt-text { font-size: 14px; color: var(--marble); line-height: 1.5; }
+
+/* ===== FEEDBACK ===== */
+.feedback-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(13,33,55,0.92);
+  flex-direction: column;
+  align-items: center; justify-content: flex-end;
+  padding-bottom: 0;
+}
+.feedback-overlay.show { display: flex; }
+
+.feedback-card {
+  width: 100%; max-width: 480px;
+  background: var(--aegean-mid);
+  border-top: 3px solid var(--gold);
+  padding: 24px 24px 40px;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.fb-result {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.fb-icon { font-size: 28px; }
+.fb-label { font-family:'Cinzel',serif; font-size:16px; font-weight:700; }
+.fb-label.correct-label { color: #6edb9a; }
+.fb-label.wrong-label { color: #e07070; }
+
+.fb-explanation {
+  font-size: 13px; line-height: 1.8;
+  color: rgba(245,239,227,0.75);
+  border-left: 2px solid rgba(201,168,76,0.4);
+  padding-left: 14px;
+  margin-bottom: 20px;
+}
+
+.btn-next {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold), #a8832a);
+  color: var(--aegean);
+  font-family: 'Cinzel', serif;
+  font-size: 14px; font-weight: 700; letter-spacing: 2px;
+  border: none; border-radius: 2px;
+  padding: 15px;
+  cursor: pointer;
+}
+
+/* ===== LEVEL COMPLETE ===== */
+#levelComplete {
+  align-items: center; justify-content: center;
+  padding: 40px 24px; text-align: center;
+  position: relative;
+}
+
+.lc-icon { font-size: 64px; margin-bottom: 16px; }
+.lc-title {
+  font-family: 'Cinzel', serif; font-size: 24px; font-weight: 900;
+  color: var(--gold); margin-bottom: 8px;
+}
+.lc-sub { font-size: 13px; color: rgba(245,239,227,0.55); margin-bottom: 28px; }
+
+.lc-score-box {
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.25);
+  padding: 20px 32px; margin-bottom: 24px;
+}
+.lc-score-num { font-family:'Cinzel',serif; font-size:42px; color:var(--gold); font-weight:900; }
+.lc-score-label { font-size:11px; color:rgba(245,239,227,0.4); letter-spacing:2px; margin-top:4px; }
+
+.lc-stars { display:flex; justify-content:center; gap:8px; margin-bottom:28px; }
+.lc-star { font-size:32px; transition: transform 0.3s; }
+.lc-star.lit { animation: starPop 0.4s ease forwards; }
+@keyframes starPop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.story-box {
+  background: rgba(30,74,115,0.2);
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 18px; margin-bottom: 24px; text-align: left;
+}
+.story-title {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:3px;
+  color: var(--gold); opacity:0.7; margin-bottom:10px;
+}
+.story-text {
+  font-size: 13px; line-height: 1.8;
+  color: rgba(245,239,227,0.7);
+}
+
+.lc-btns { display:flex; flex-direction:column; gap:10px; width:100%; max-width:280px; }
+.btn-continue {
+  background: linear-gradient(135deg, var(--gold), #a8832a);
+  color: var(--aegean);
+  font-family:'Cinzel',serif; font-size:13px; font-weight:700; letter-spacing:2px;
+  border:none; border-radius:2px; padding:15px; cursor:pointer;
+}
+.btn-replay {
+  background: transparent;
+  color: var(--marble-dim);
+  font-family:'Cinzel',serif; font-size:12px; letter-spacing:2px;
+  border: 1px solid rgba(245,239,227,0.2); border-radius:2px; padding:13px; cursor:pointer;
+}
+
+/* ===== ALL COMPLETE ===== */
+#allComplete {
+  align-items: center; justify-content: center;
+  padding: 40px 24px; text-align: center;
+}
+
+.ac-trophy { font-size: 80px; margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite; }
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.ac-title {
+  font-family:'Cinzel',serif; font-size:22px; font-weight:900;
+  color:var(--gold); margin-bottom:6px;
+}
+.ac-sub { font-size:13px; color:rgba(245,239,227,0.55); margin-bottom:28px; }
+
+.ac-total {
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.25);
+  padding:20px 40px; margin-bottom:28px;
+}
+.ac-num { font-family:'Cinzel',serif; font-size:48px; color:var(--gold); font-weight:900; }
+.ac-label { font-size:11px; color:rgba(245,239,227,0.4); letter-spacing:2px; }
+
+.ac-summary {
+  font-size:14px; line-height:1.8; color:rgba(245,239,227,0.65);
+  max-width:300px; margin:0 auto 28px;
+}
+
+.btn-restart {
+  background: linear-gradient(135deg, var(--gold), #a8832a);
+  color: var(--aegean);
+  font-family:'Cinzel',serif; font-size:13px; font-weight:700; letter-spacing:2px;
+  border:none; border-radius:2px; padding:15px 40px; cursor:pointer;
+}
+
+/* ===== LEADERBOARD ===== */
+.leaderboard {
+  width: 100%; max-width: 320px;
+  border: 1px solid rgba(201,168,76,0.2);
+  margin-bottom: 24px;
+}
+.lb-header {
+  background: rgba(201,168,76,0.1);
+  padding: 8px 16px;
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:3px;
+  color: var(--gold); opacity:0.8;
+}
+.lb-row {
+  display: flex; align-items: center; gap:12px;
+  padding: 10px 16px;
+  border-top: 1px solid rgba(201,168,76,0.08);
+}
+.lb-rank { font-family:'Cinzel',serif; font-size:14px; color:var(--gold); width:20px; }
+.lb-name { flex:1; font-size:13px; color:var(--marble); }
+.lb-score { font-family:'Cinzel',serif; font-size:14px; color:var(--gold-light); }
+
+/* ===== GREEK KEY SVG ===== */
+.greek-key-svg { width:100%; height:10px; display:block; }
+</style>
+</head>
+<body>
+
+<div class="stars-bg"></div>
+
+<!-- HOME -->
+<div id="home" class="screen active">
+  <svg class="greek-key-svg" viewBox="0 0 400 10" preserveAspectRatio="xMidYMid slice">
+    <defs><pattern id="gk" x="0" y="0" width="40" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0,9 L0,1 L39,1 L39,9 M7,1 L7,5 L32,5 L32,8 M14,5 L14,1" stroke="rgba(201,168,76,0.4)" stroke-width="1" fill="none"/>
+    </pattern></defs>
+    <rect width="400" height="10" fill="url(#gk)"/>
+  </svg>
+
+  <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 24px; position:relative; z-index:1;">
+    <div class="home-subtitle">HELLENIC CIVILIZATION QUIZ</div>
+    <div class="home-ornament">
+      <div class="orn-line rev"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-line"></div>
+    </div>
+    <div class="home-title">GREECE</div>
+    <div class="home-title-cn">希腊文明探索</div>
+
+    <div class="pillars-deco">
+      <div class="pillar" style="height:55px"></div>
+      <div class="pillar" style="height:65px"></div>
+      <div class="pillar" style="height:70px"></div>
+      <div class="pillar" style="height:65px"></div>
+      <div class="pillar" style="height:55px"></div>
+    </div>
+
+    <div class="home-desc">
+      出发前，先来一场文明预热之旅。10关卡·30道题，跟随苏格拉底、柏拉图和荷马，穿越三千年的希腊智慧。
+    </div>
+
+    <div class="home-stats">
+      <div class="home-stat">
+        <div class="stat-n">10</div>
+        <div class="stat-l">关卡</div>
+      </div>
+      <div class="home-stat">
+        <div class="stat-n">30</div>
+        <div class="stat-l">题目</div>
+      </div>
+      <div class="home-stat">
+        <div class="stat-n" id="homeScore">0</div>
+        <div class="stat-l">总积分</div>
+      </div>
+    </div>
+
+    <button class="btn-start" onclick="showScreen('levelSelect')">开始闯关</button>
+    <div class="home-note">· 每关3题 · 答完解锁文明故事 ·</div>
+  </div>
+
+  <svg class="greek-key-svg" viewBox="0 0 400 10" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="10" fill="url(#gk)"/>
+  </svg>
+</div>
+
+<!-- LEVEL SELECT -->
+<div id="levelSelect" class="screen">
+  <svg class="greek-key-svg" viewBox="0 0 400 10" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="10" fill="url(#gk)"/>
+  </svg>
+  <div class="screen-header">
+    <button class="btn-back" onclick="showScreen('home')">←</button>
+    <div class="header-title">选择关卡 · SELECT LEVEL</div>
+  </div>
+  <div style="padding:16px 20px 12px; position:relative; z-index:1;">
+    <div class="progress-summary">
+      <div><div class="ps-label">已完成关卡</div><div class="ps-value" id="completedCount">0 / 10</div></div>
+      <div style="text-align:right"><div class="ps-label">累计积分</div><div class="ps-value" id="totalScoreDisplay">0 分</div></div>
+    </div>
+  </div>
+  <div class="levels-grid" id="levelsGrid"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="screen">
+  <svg class="greek-key-svg" viewBox="0 0 400 10" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="10" fill="url(#gk)"/>
+  </svg>
+  <div class="quiz-top">
+    <button class="btn-back" onclick="showScreen('levelSelect')">←</button>
+    <div class="quiz-level-badge" id="quizLevelBadge">LEVEL 1</div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+    <div class="quiz-q-count" id="quizQCount">1/3</div>
+  </div>
+  <div class="quiz-location" id="quizLocation"></div>
+  <div class="quiz-concept" id="quizConcept"></div>
+  <div class="question-box"><div class="question-text" id="questionText"></div></div>
+  <div class="options-list" id="optionsList"></div>
+</div>
+
+<!-- LEVEL COMPLETE -->
+<div id="levelComplete" class="screen">
+  <svg class="greek-key-svg" viewBox="0 0 400 10" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="10" fill="url(#gk)"/>
+  </svg>
+  <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 24px; position:relative; z-index:1;">
+    <div class="lc-icon" id="lcIcon">🏛️</div>
+    <div class="lc-title">关卡完成</div>
+    <div class="lc-sub" id="lcLocationName">雅典 · Athens</div>
+    <div class="lc-score-box">
+      <div class="lc-score-num" id="lcScore">300</div>
+      <div class="lc-score-label">本关积分</div>
+    </div>
+    <div class="lc-stars" id="lcStars"></div>
+    <div class="story-box">
+      <div class="story-title">文明故事 · CIVILIZATION STORY</div>
+      <div class="story-text" id="storyText"></div>
+    </div>
+    <div class="lc-btns">
+      <button class="btn-continue" id="btnContinue" onclick="nextLevel()">继续下一关 →</button>
+      <button class="btn-replay" onclick="replayLevel()">再玩一次</button>
+    </div>
+  </div>
+</div>
+
+<!-- ALL COMPLETE -->
+<div id="allComplete" class="screen">
+  <svg class="greek-key-svg" viewBox="0 0 400 10" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="10" fill="url(#gk)"/>
+  </svg>
+  <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 24px; position:relative; z-index:1; text-align:center;">
+    <div class="ac-trophy">🏆</div>
+    <div class="ac-title">恭喜通关！</div>
+    <div class="ac-sub">你已掌握希腊文明的精髓</div>
+    <div class="ac-total">
+      <div class="ac-num" id="acTotalScore">0</div>
+      <div class="ac-label">总积分</div>
+    </div>
+    <div class="ac-summary">
+      从米诺斯迷宫到苏尼翁角的波塞冬神庙，你已完成了一次跨越三千年的文明预习。出发吧，希腊在等你。
+    </div>
+    <div class="leaderboard" id="leaderboard">
+      <div class="lb-header">本次成绩</div>
+    </div>
+    <button class="btn-restart" onclick="restartGame()">重新挑战</button>
+  </div>
+</div>
+
+<!-- FEEDBACK OVERLAY -->
+<div class="feedback-overlay" id="feedbackOverlay">
+  <div class="feedback-card">
+    <div class="fb-result">
+      <div class="fb-icon" id="fbIcon">✅</div>
+      <div class="fb-label" id="fbLabel">回答正确！</div>
+    </div>
+    <div class="fb-explanation" id="fbExplanation"></div>
+    <button class="btn-next" id="btnNext" onclick="nextQuestion()">下一题</button>
+  </div>
+</div>
+
+<script>
+// ===== GAME DATA =====
+const levels = [
+  {
+    id: 1, name: "雅典", nameEn: "ATHENS", icon: "🏛️",
+    concept: "城邦 Polis · 直接民主",
+    questions: [
+      {
+        q: "古雅典人在「普尼克斯山」（Pnyx）上做什么？",
+        options: ["举行奥林匹克运动会", "召开公民大会，直接参与民主决策", "祭祀雅典娜女神", "训练士兵"],
+        answer: 1,
+        explanation: "普尼克斯山是雅典公民大会的举办地。雅典成年男性公民可以在此发言、投票，直接决定城邦事务——这是人类历史上最早的直接民主实践。"
+      },
+      {
+        q: "古雅典的「陶片放逐法」（Ostracism）是用来做什么的？",
+        options: ["处死罪犯", "选举执政官", "防止个人权力过度膨胀，投票流放威胁民主者", "记录历史"],
+        answer: 2,
+        explanation: "陶片放逐法是雅典民主的独特保护机制：公民在陶片上写下认为威胁民主的人名，得票最多者需离开雅典10年。连伟大的政治家地米斯托克利也曾被放逐。"
+      },
+      {
+        q: "苏格拉底最著名的教学方法叫什么？",
+        options: ["讲课法", "苏格拉底式提问法（辩证法）", "背诵法", "实验法"],
+        answer: 1,
+        explanation: "苏格拉底从不直接传授知识，而是不断追问，帮助对方发现自己的无知与矛盾。他说「我唯一知道的是我一无所知」——这种谦逊与追问，正是西方哲学精神的起点。"
+      }
+    ],
+    story: "卫城山上的帕特农神庙供奉的是雅典娜女神，但它更是雅典民主的象征。公元前5世纪，雅典在伯利克里的领导下迎来黄金时代——不仅建起了卫城，更创造了人类历史上第一个民主制度。那时每个雅典公民都可以上台发言，所有人平等地参与城邦治理。这种精神，两千五百年后仍然是现代民主制度的思想源头。"
+  },
+  {
+    id: 2, name: "德尔斐", nameEn: "DELPHI", icon: "🔮",
+    concept: "泛希腊主义 · 神谕智慧",
+    questions: [
+      {
+        q: "德尔斐神庙门口刻着的名言「γνῶθι σεαυτόν」是什么意思？",
+        options: ["爱你的邻居", "认识你自己", "知识就是力量", "凡事适度"],
+        answer: 1,
+        explanation: "「认识你自己」是德尔斐神庙最著名的铭文。苏格拉底将其作为哲学核心：人应先认清自身的无知与局限，方能追求真正的智慧。这句话影响了西方哲学两千年。"
+      },
+      {
+        q: "德尔斐在古希腊的重要地位是什么？",
+        options: ["最大的贸易港口", "被称为「世界的肚脐」，是各城邦共同的精神中心", "斯巴达的军事要塞", "雅典的粮仓"],
+        answer: 1,
+        explanation: "尽管希腊城邦政治上永远分裂，但德尔斐是所有人共同尊崇的圣地。战前将领来这里问神，城邦有重大决策来这里求谶。神谕（往往模糊两可）迫使人们自己思考——这本身就是一种智慧。"
+      },
+      {
+        q: "苏格拉底得知德尔斐神谕称他「最智慧的人」后，他的反应是？",
+        options: ["骄傲地接受", "四处询问人们，结果发现大家都自以为懂很多，反而证明了神谕的正确", "拒绝承认神谕", "立刻开办学校"],
+        answer: 1,
+        explanation: "苏格拉底不相信自己最智慧，便去拜访诗人、政客、工匠——发现他们虽有专业知识，却自以为无所不知。苏格拉底认为，自己比他们聪明的唯一之处在于：他知道自己不知道。"
+      }
+    ],
+    story: "德尔斐神谕的女祭司坐在地缝上，吸入从地底升腾的气体，进入恍惚状态后传达阿波罗的旨意。神谕总是模糊的——著名的例子是吕底亚国王克洛伊苏斯问是否应该攻打波斯，神谕答「将摧毁一个强大帝国」。他以为会赢，结果摧毁的是自己的帝国。智慧不在于神谕告诉你答案，而在于你如何解读。"
+  },
+  {
+    id: 3, name: "温泉关", nameEn: "THERMOPYLAE", icon: "⚔️",
+    concept: "斯巴达精神 · 荣誉与牺牲",
+    questions: [
+      {
+        q: "公元前480年，斯巴达王列奥尼达斯在温泉关以300勇士对抗多少波斯大军？",
+        options: ["一万人", "五万人", "据估计约十万至三十万大军", "三千人"],
+        answer: 2,
+        explanation: "薛西斯率领波斯大军的人数众说纷纭，古代史料称百万之众，现代历史学家估计约10-30万。温泉关是希腊联军守卫的狭窄关口，以地形弥补兵力劣势，坚守三天。"
+      },
+      {
+        q: "温泉关战役最终为何失败？",
+        options: ["武器不够锋利", "一名希腊人出卖了秘密山路，波斯军队绕道包抄", "斯巴达人投降了", "粮食断绝"],
+        answer: 1,
+        explanation: "当地人艾菲阿提斯向波斯人透露了绕过温泉关的山路。列奥尼达斯得知消息后，遣散了大部分联军，自己率300斯巴达人和700名忒斯庇亚人留守，全部战死。「叛徒」这个词在希腊语里至今带着他的名字的影子。"
+      },
+      {
+        q: "温泉关战役的历史意义在于？",
+        options: ["希腊军队大获全胜", "虽然战败，但为雅典争取了撤退时间，最终在萨拉米斯海战中打败了波斯", "斯巴达成为霸主", "结束了波斯战争"],
+        answer: 1,
+        explanation: "温泉关的牺牲换来了时间。雅典人撤离城市，在萨拉米斯海峡以少胜多击败波斯舰队。这场战争保卫了希腊文明，也间接保卫了后来整个西方文明的根基——民主、哲学、艺术。"
+      }
+    ],
+    story: "斯巴达人在出发前，有人对他们说「波斯人的箭矢会遮天蔽日」。斯巴达士兵淡然回答：「那我们就在阴影下战斗。」列奥尼达斯只带了300人，因为斯巴达法律规定，只有生育过子女的男人才能去参加必死的战斗。他们知道自己会死——他们选择了以荣誉的方式死去。今天温泉关的石碑上刻着：「过路人，去告诉斯巴达，我们遵从她的命令，长眠在这里。」"
+  },
+  {
+    id: 4, name: "奥林匹亚", nameEn: "OLYMPIA", icon: "🏅",
+    concept: "竞争 Agon · 卓越 Arete",
+    questions: [
+      {
+        q: "第一届古代奥林匹克运动会大约举办于哪一年？",
+        options: ["公元前1000年", "公元前776年", "公元前500年", "公元前300年"],
+        answer: 1,
+        explanation: "公元前776年，第一届奥运会在奥林匹亚举行，只有一个项目：约192米的短跑（Stadion）。胜者得到的奖品只是一顶橄榄枝编成的花冠——但荣誉本身就是最高奖励。"
+      },
+      {
+        q: "古代奥运会期间有一项特别规定，即「奥林匹克休战」，内容是？",
+        options: ["所有商业活动停止", "交战各城邦必须停战，运动员和观众可以安全旅行", "禁止饮酒", "禁止女性观看比赛"],
+        answer: 1,
+        explanation: "「神圣休战」（Ekecheiria）是古代奥运会的神圣规定。即使两个城邦正在激烈交战，在奥运会前后一个月内也必须停止战斗，允许运动员和观众安全通行。体育超越了政治——这是人类文明史上最早的「体育外交」。"
+      },
+      {
+        q: "希腊人用「Arete」（卓越）这个概念，指的是？",
+        options: ["仅仅是体育上的胜利", "通过竞争和努力，在自己领域追求卓越，实现人的最高潜能", "神的恩赐", "财富的积累"],
+        answer: 1,
+        explanation: "Arete是古希腊最核心的价值观之一——通过竞争（Agon）追求每个人的最高可能性。这不只限于体育，还包括诗歌、哲学、政治。雅典每年的戏剧节是竞争，哲学辩论也是竞争。追求卓越，是希腊人理解人生意义的方式。"
+      }
+    ],
+    story: "古代奥运会的比赛是裸体进行的——希腊人认为完美的人体是神灵的礼物，应该被展示而非遮掩。已婚女性被禁止入场（未婚女性反而被允许），违者将被处以极刑。宙斯神庙里有一座高达13米的宙斯黄金象牙雕像，被列为古代世界七大奇迹之一，可惜今天已不复存在。每一届奥运会的冠军，不只是运动英雄，更是城邦的荣耀，诗人会为他们创作颂歌流传千年。"
+  },
+  {
+    id: 5, name: "迈锡尼", nameEn: "MYCENAE", icon: "🦁",
+    concept: "英雄时代 · 荷马史诗",
+    questions: [
+      {
+        q: "迈锡尼文明的著名「狮子门」建于大约什么时代？",
+        options: ["公元前3000年", "公元前1250年", "公元前500年", "公元100年"],
+        answer: 1,
+        explanation: "狮子门建于约公元前1250年，是欧洲现存最古老的纪念性雕塑。门楣上方两头相对的母狮（中间是柱子），是迈锡尼权力的象征。它用巨石砌成，两千多年纹丝不动，让到访的考古学家叹为观止。"
+      },
+      {
+        q: "荷马史诗《伊利亚特》中，迈锡尼王阿伽门农领导希腊联军攻打哪座城市？",
+        options: ["斯巴达", "特洛伊", "科林斯", "底比斯"],
+        answer: 1,
+        explanation: "特洛伊战争是荷马史诗的背景。起因是特洛伊王子帕里斯拐走了斯巴达王后海伦，阿伽门农率领希腊联军远征特洛伊，持续十年。19世纪，德国商人谢里曼用荷马史诗当地图，真的在土耳其挖出了特洛伊古城。"
+      },
+      {
+        q: "「线性文字B」（Linear B）在迈锡尼被发现，它的重要意义是？",
+        options: ["是最古老的文字系统", "证明了希腊语言从迈锡尼时代到现代的连续性，跨越三千年", "是一种密码", "记录了神话故事"],
+        answer: 1,
+        explanation: "线性文字B于1952年被破译，证明它是希腊语的早期书写形式，可追溯至公元前15-13世纪。这意味着从迈锡尼文明到今天的现代希腊语，语言的根从未断裂——这正是「希腊连续体」最有力的证明之一。"
+      }
+    ],
+    story: "阿伽门农宝库（Treasury of Atreus）是一座令工程师至今叹服的蜂巢形圆顶墓室：直径14米，高13米，完全用精心切割的石块干砌，没有任何砂浆，却屹立三千年。当谢里曼在1876年挖开一座迈锡尼竖井墓时，发现了精美的黄金面具，激动地电报给希腊国王说「我凝视着阿伽门农的脸」——后来证明面具的年代比阿伽门农早了三百年，但这并不妨碍那个瞬间的震撼与浪漫。"
+  },
+  {
+    id: 6, name: "埃皮达鲁斯", nameEn: "EPIDAURUS", icon: "🎭",
+    concept: "古希腊戏剧 · 身心疗愈",
+    questions: [
+      {
+        q: "埃皮达鲁斯古剧场最令人惊叹的特点是？",
+        options: ["规模最大", "完美的声学设计，站在舞台中央说话，最后一排14000名观众都能清晰听见", "保存最完整", "历史最悠久"],
+        answer: 1,
+        explanation: "埃皮达鲁斯剧场建于公元前4世纪，可容纳约14000名观众。其声学原理至今未被完全解释——有说法认为石灰岩座椅能过滤低频噪音，放大高频声音。今天在舞台中央撕一张纸，最后一排依然清晰可闻。"
+      },
+      {
+        q: "古希腊戏剧（悲剧与喜剧）的社会功能是什么？",
+        options: ["纯粹娱乐", "是公民教育的重要方式，通过探讨命运、道德与人性，净化观众的情感", "用于祭祀", "训练演讲"],
+        answer: 1,
+        explanation: "亚里士多德在《诗学》中提出「卡塔西斯」（Catharsis）理论：观看悲剧会激发恐惧与怜悯，进而「净化」情感。雅典每年举办戏剧节，全城公民参与观看，这是城邦的集体道德教育。索福克勒斯的《俄狄浦斯王》探讨命运与自由意志，至今仍是世界戏剧经典。"
+      },
+      {
+        q: "埃皮达鲁斯附近的「阿斯克勒庇俄斯圣地」是古代的什么场所？",
+        options: ["军事要塞", "古代医院与疗愈中心，人们来此求神治病，也接受实际医疗", "哲学学院", "运动场"],
+        answer: 1,
+        explanation: "阿斯克勒庇俄斯是希腊的医神，埃皮达鲁斯是祭祀他的圣地，同时也是古代最著名的医疗中心。病人在此睡觉，相信医神会在梦中显现指示治疗方法。希波克拉底（「医学之父」）的医学思想强调观察与身心整体治疗，其影响延续至今。"
+      }
+    ],
+    story: "古希腊戏剧节每年在雅典举行三天，从清晨到傍晚连续上演。城邦会为贫困公民支付票价，因为观看戏剧被认为是公民义务。三大悲剧作家埃斯库罗斯、索福克勒斯、欧里庇得斯，留下的作品讨论的是永恒的问题：命运与自由意志、个人与国家、神的正义与人的苦难。两千五百年后，这些问题我们依然没有答案——这正是希腊悲剧的不朽之处。"
+  },
+  {
+    id: 7, name: "纳夫普利翁", nameEn: "NAFPLIO", icon: "🏰",
+    concept: "1821革命 · Philotimo",
+    questions: [
+      {
+        q: "纳夫普利翁在希腊现代历史上的特殊地位是？",
+        options: ["古希腊最大城市", "希腊独立后的第一个首都（1828-1834年）", "拜占庭帝国首都", "奥斯曼帝国要塞"],
+        answer: 1,
+        explanation: "1821年希腊独立战争胜利后，纳夫普利翁成为新生希腊国家的第一个首都，直到1834年迁都雅典。这里有威尼斯人的帕拉米迪城堡、奥斯曼时期的清真寺、新古典主义风格的独立广场——历史在几百米内完成了跨越千年的层叠。"
+      },
+      {
+        q: "希腊独立战争（1821年）是摆脱哪个帝国统治的斗争？",
+        options: ["罗马帝国", "奥斯曼帝国（土耳其）", "拜占庭帝国", "威尼斯共和国"],
+        answer: 1,
+        explanation: "希腊在奥斯曼帝国统治下将近400年（1453-1821年）。1821年3月25日，希腊正式宣告独立起义，这一天至今是希腊国庆日。诗人拜伦专程从英国赶来参战，并在希腊病逝，成为这场浪漫主义运动的象征。"
+      },
+      {
+        q: "「Philotimo」是希腊文化中的核心价值观，大致指？",
+        options: ["对钱财的热爱", "对荣誉、责任与群体的深层承诺，有求必应、绝不让人丢脸", "哲学思辨的精神", "对美的追求"],
+        answer: 1,
+        explanation: "Philotimo字面意思是「爱荣誉」，但含义远不止于此：它指一种对家庭、朋友和社区的深层责任感，有客人来了必须好好招待，受了恩惠必须回报，绝不能让自己人失面子。这是希腊人的文化心理底层，理解了Philotimo，才真正理解了希腊人。"
+      }
+    ],
+    story: "帕拉米迪城堡建在216米高的岩石山顶，1711年由威尼斯人建造，据说有999级台阶通向山顶（实际是857级）。1822年，希腊独立军在一个雨夜用绳梯爬上峭壁，奇袭成功，夺取了这座被认为「固若金汤」的要塞。希腊第一任总统卡波季斯特里亚斯于1831年在城中被暗杀——新生国家的阵痛，就发生在这座充满历史气息的小城里。"
+  },
+  {
+    id: 8, name: "克里特岛", nameEn: "CRETE · KNOSSOS", icon: "🐂",
+    concept: "米诺斯文明 · 欧洲最古老文明",
+    questions: [
+      {
+        q: "米诺斯文明（以克诺索斯为中心）大约存在于何时？",
+        options: ["公元前500-200年", "公元前3500-1100年", "公元500-1000年", "公元前1000-500年"],
+        answer: 1,
+        explanation: "米诺斯文明约存在于公元前3500至1100年，是欧洲最古老的文明。它比雅典的黄金时代早了将近两千年，比长城还要古老。「欧罗巴」（Europe）这个词本身就来自腓尼基公主欧罗巴——宙斯化身白牛带走了她，而克里特岛就是这段神话的故事发生地。"
+      },
+      {
+        q: "克诺索斯宫殿最与众不同的城市防御特点是什么？",
+        options: ["有世界最高的城墙", "完全没有城墙，依靠海上霸权作为天然屏障", "有护城河", "建在山顶"],
+        answer: 1,
+        explanation: "克诺索斯是一座没有城墙的城市——这在古代世界极为罕见。米诺斯人相信自己的海军足以保护他们，海洋本身就是最好的城墙。这种自信折射出一个海洋贸易帝国的心态：开放、富足、向往连接，而非封闭防御。"
+      },
+      {
+        q: "克里特岛的迷宫（Labyrinth）传说来源于哪个神话？",
+        options: ["宙斯与赫拉的故事", "克诺索斯宫殿关押半人半牛的弥诺陶洛斯，雅典英雄忒修斯入迷宫斩妖", "奥德赛的漂流", "普罗米修斯盗火"],
+        answer: 1,
+        explanation: "传说中，弥诺斯王命代达罗斯建造迷宫关押弥诺陶洛斯（牛头人身怪物），雅典每年送来童男童女供奉。英雄忒修斯自愿前往，靠公主阿里阿德涅给的线团找到出路，杀死怪物。克诺索斯复杂的多层宫殿结构，很可能就是这个传说的现实原型。"
+      }
+    ],
+    story: "1900年，英国考古学家阿瑟·埃文斯在克里特开始发掘，揭开了被遗忘三千年的米诺斯文明。宫殿壁画令他震惊：戴百合花冠的贵公子、在蓝猴间嬉戏的女人、空中飞翔的鱼群——这些公元前1500年的画作，充满活力与优雅，完全不是人们想象中的「古代」应有的样子。宫殿里有热水系统和冲水厕所，而同期的欧洲其他地方还在树林里穿兽皮。米诺斯文明是人类文明史上最美丽的章节之一。"
+  },
+  {
+    id: 9, name: "梅黛奥拉", nameEn: "METEORA", icon: "⛪",
+    concept: "拜占庭信仰 · 历史韧性",
+    questions: [
+      {
+        q: "梅黛奥拉修道院群建在悬崖绝壁上的主要原因是？",
+        options: ["景色优美", "奥斯曼统治时期，修士们为保护东正教信仰和文化，选择了最难攀登的地方", "节省土地", "靠近天堂"],
+        answer: 1,
+        explanation: "梅黛奥拉（意为「悬浮于空中」）的修道院建于14-16世纪，正值奥斯曼帝国扩张期。修士们选择悬崖绝壁，一方面为了远离世俗战乱，另一方面也是在奥斯曼统治下守护希腊东正教文化的战略选择。这些修道院成为希腊文化连续性的活化石。"
+      },
+      {
+        q: "东正教在希腊历史中扮演的角色是？",
+        options: ["仅仅是宗教信仰", "在奥斯曼统治近400年间，是保存希腊语言、文化和民族认同的核心载体", "政治工具", "外来宗教"],
+        answer: 1,
+        explanation: "奥斯曼帝国统治下，希腊正教会维持了语言教育和文化传承。神职人员秘密教授希腊语和历史，使希腊民族认同在政治消亡的四百年间得以延续。正因如此，1821年独立战争一爆发，教会领袖就走在最前列。"
+      },
+      {
+        q: "希腊在奥斯曼帝国统治下约多少年后实现独立？",
+        options: ["50年", "100年", "近400年（1453-1821年）", "200年"],
+        answer: 2,
+        explanation: "1453年君士坦丁堡陷落，拜占庭帝国灭亡，希腊全境陆续被奥斯曼帝国占领。直到1821年，经过将近400年的统治，希腊才爆发独立战争。一个民族在政治上「消失」400年后还能复国，靠的是语言、宗教和文化记忆的顽强存续。"
+      }
+    ],
+    story: "早期修士到达梅黛奥拉时，靠的是梯子和装人的网兜上下悬崖，后来才凿出台阶。传说有人问一位修士多久换一次网兜的绳子，他回答：「绳子断了就换。」这种对命运的淡然，或许正是在悬崖上俯瞰人间数百年之后，才能获得的智慧。今天梅黛奥拉有六座修道院仍在使用，黄昏时分，暮色中的悬空修道院仿佛真的漂浮在云雾之间。"
+  },
+  {
+    id: 10, name: "圣托里尼", nameEn: "SANTORINI", icon: "🌋",
+    concept: "阿克罗蒂里 · 文明的消逝",
+    questions: [
+      {
+        q: "圣托里尼（古称锡拉）约在公元前何时发生了大规模火山爆发？",
+        options: ["公元前100年", "公元前1600年代", "公元前3000年", "公元500年"],
+        answer: 1,
+        explanation: "约公元前1628年（一说前1500年），锡拉岛发生了史前最大规模的火山爆发之一。岛中心崩塌沉入海底，形成今天标志性的月牙形海湾（火山口）。爆发产生的海啸和气候变化，可能对整个东地中海文明造成了深远影响。"
+      },
+      {
+        q: "圣托里尼的阿克罗蒂里遗址被称为「爱琴海的庞贝」，原因是？",
+        options: ["规模和庞贝一样大", "火山灰将一座繁荣的青铜时代城市完整保存，出土了精美壁画和多层建筑", "建造时间相同", "都是罗马城市"],
+        answer: 1,
+        explanation: "1967年开始发掘的阿克罗蒂里遗址，保存了一座公元前17世纪的城市：三层楼的建筑、精美的壁画、完善的排水系统、储存粮食的陶罐。奇特的是，遗址中没有发现人体遗骸——居民可能在火山爆发前就已逃离。"
+      },
+      {
+        q: "柏拉图笔下神秘的「亚特兰蒂斯」传说，有一种理论认为其原型是？",
+        options: ["埃及某处", "锡拉岛（今圣托里尼）的火山爆发与文明消失", "北大西洋的某个岛屿", "迈锡尼文明的衰落"],
+        answer: 1,
+        explanation: "柏拉图在《克里提亚斯》中描述了一个高度文明的岛屿在一天内沉入海中。部分学者认为这是锡拉火山爆发、岛屿中心崩塌的历史记忆，经过口口相传后被神话化。无论真相如何，圣托里尼的地形本身就是那个「文明之消逝」故事最有力的视觉注脚。"
+      }
+    ],
+    story: "站在伊亚的悬崖边，脚下是几百米的落差，眼前是那个巨大的蓝色圆形海湾——你看到的，是三千六百年前一次火山爆发留下的伤疤，也是世界上最美丽的日落舞台之一。阿克罗蒂里出土的「蓝猴壁画」和「渔夫壁画」，展示了一个三千六百年前的海洋民族的日常生活与艺术美感，让人不禁想：他们在火山爆发前夕，最后一眼看到的是什么样的夕阳？文明的消逝，让活着的人更珍视当下。这趟旅行的最后一站，或许就是让你带着这个问题，凝望爱琴海。"
+  }
+];
+
+// ===== GAME STATE =====
+let state = {
+  currentLevel: 0,
+  currentQuestion: 0,
+  score: 0,
+  levelScores: new Array(10).fill(0),
+  levelCompleted: new Array(10).fill(false),
+  levelStars: new Array(10).fill(0),
+  correctCount: 0
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('greeceQuiz');
+    if (saved) state = JSON.parse(saved);
+  } catch(e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem('greeceQuiz', JSON.stringify(state)); } catch(e) {}
+}
+
+// ===== NAVIGATION =====
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'levelSelect') renderLevelSelect();
+  if (id === 'home') updateHomeScore();
+}
+
+function updateHomeScore() {
+  document.getElementById('homeScore').textContent = state.score;
+}
+
+// ===== LEVEL SELECT =====
+function renderLevelSelect() {
+  const completed = state.levelCompleted.filter(Boolean).length;
+  document.getElementById('completedCount').textContent = `${completed} / 10`;
+  document.getElementById('totalScoreDisplay').textContent = `${state.score} 分`;
+
+  const grid = document.getElementById('levelsGrid');
+  grid.innerHTML = '';
+  levels.forEach((lv, i) => {
+    const isUnlocked = i === 0 || state.levelCompleted[i-1];
+    const isCompleted = state.levelCompleted[i];
+    const stars = state.levelStars[i] || 0;
+    const card = document.createElement('div');
+    card.className = `level-card${!isUnlocked ? ' locked' : ''}${isCompleted ? ' completed' : ''}`;
+    card.innerHTML = `
+      <div class="level-num">${i+1}</div>
+      <div class="level-info">
+        <div class="level-name">${lv.name}</div>
+        <div class="level-sub">${lv.nameEn} · ${lv.concept.split('·')[0].trim()}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+        <div class="level-icon">${lv.icon}</div>
+        <div class="level-stars">
+          ${'★★★'.split('').map((s,si) => `<span class="star ${si < stars ? 'filled' : 'empty'}">★</span>`).join('')}
+        </div>
+      </div>
+    `;
+    if (isUnlocked) card.onclick = () => startLevel(i);
+    grid.appendChild(card);
+  });
+}
+
+// ===== START LEVEL =====
+function startLevel(levelIndex) {
+  state.currentLevel = levelIndex;
+  state.currentQuestion = 0;
+  state.correctCount = 0;
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const lv = levels[state.currentLevel];
+  const q = lv.questions[state.currentQuestion];
+  const total = lv.questions.length;
+  const current = state.currentQuestion + 1;
+
+  document.getElementById('quizLevelBadge').textContent = `LEVEL ${state.currentLevel + 1}`;
+  document.getElementById('quizProgressFill').style.width = `${(current-1)/total*100}%`;
+  document.getElementById('quizQCount').textContent = `${current}/${total}`;
+
+  document.getElementById('quizLocation').innerHTML = `
+    <div class="ql-icon">${lv.icon}</div>
+    <div class="ql-name">${lv.name}</div>
+    <div class="ql-cn">${lv.nameEn}</div>
+  `;
+  document.getElementById('quizConcept').innerHTML = `
+    <div class="qc-dot"></div>
+    <div class="qc-text">${lv.concept}</div>
+  `;
+  document.getElementById('questionText').textContent = q.q;
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span class="opt-text">${opt}</span>`;
+    btn.onclick = () => selectAnswer(i, q.answer, q.explanation);
+    list.appendChild(btn);
+  });
+}
+
+function selectAnswer(selected, correct, explanation) {
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => { b.classList.add('disabled'); b.onclick = null; });
+
+  const isCorrect = selected === correct;
+  btns[selected].classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) btns[correct].classList.add('correct');
+
+  if (isCorrect) state.correctCount++;
+
+  // Show feedback
+  document.getElementById('fbIcon').textContent = isCorrect ? '✅' : '💡';
+  document.getElementById('fbLabel').textContent = isCorrect ? '回答正确！' : '再想想看';
+  document.getElementById('fbLabel').className = `fb-label ${isCorrect ? 'correct-label' : 'wrong-label'}`;
+  document.getElementById('fbExplanation').textContent = explanation;
+
+  const isLast = state.currentQuestion === levels[state.currentLevel].questions.length - 1;
+  document.getElementById('btnNext').textContent = isLast ? '查看本关成绩 →' : '下一题 →';
+
+  document.getElementById('feedbackOverlay').classList.add('show');
+}
+
+function nextQuestion() {
+  document.getElementById('feedbackOverlay').classList.remove('show');
+  const lv = levels[state.currentLevel];
+  if (state.currentQuestion < lv.questions.length - 1) {
+    state.currentQuestion++;
+    renderQuestion();
+  } else {
+    showLevelComplete();
+  }
+}
+
+// ===== LEVEL COMPLETE =====
+function showLevelComplete() {
+  const lv = levels[state.currentLevel];
+  const correct = state.correctCount;
+  const total = lv.questions.length;
+  const pts = correct * 100;
+  const stars = correct === 3 ? 3 : correct === 2 ? 2 : correct === 1 ? 1 : 0;
+
+  // Update state
+  state.levelScores[state.currentLevel] = pts;
+  state.levelCompleted[state.currentLevel] = true;
+  state.levelStars[state.currentLevel] = Math.max(state.levelStars[state.currentLevel]||0, stars);
+  state.score = state.levelScores.reduce((a,b) => a+b, 0);
+  saveState();
+
+  document.getElementById('lcIcon').textContent = lv.icon;
+  document.getElementById('lcLocationName').textContent = `${lv.name} · ${lv.nameEn}`;
+  document.getElementById('lcScore').textContent = pts;
+  document.getElementById('storyText').textContent = lv.story;
+
+  // Stars animation
+  const starsEl = document.getElementById('lcStars');
+  starsEl.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const s = document.createElement('div');
+    s.className = 'lc-star';
+    s.textContent = i < stars ? '⭐' : '☆';
+    starsEl.appendChild(s);
+    if (i < stars) {
+      setTimeout(() => s.classList.add('lit'), i * 200 + 300);
+    }
+  }
+
+  const isLast = state.currentLevel === levels.length - 1;
+  const btnContinue = document.getElementById('btnContinue');
+  if (isLast) {
+    btnContinue.textContent = '查看最终成绩 🏆';
+    btnContinue.onclick = showAllComplete;
+  } else {
+    btnContinue.textContent = '继续下一关 →';
+    btnContinue.onclick = nextLevel;
+  }
+
+  showScreen('levelComplete');
+}
+
+function nextLevel() {
+  if (state.currentLevel < levels.length - 1) {
+    startLevel(state.currentLevel + 1);
+  }
+}
+
+function replayLevel() {
+  startLevel(state.currentLevel);
+}
+
+// ===== ALL COMPLETE =====
+function showAllComplete() {
+  document.getElementById('acTotalScore').textContent = state.score;
+  const maxScore = levels.length * 3 * 100;
+  const pct = Math.round(state.score / maxScore * 100);
+
+  const lb = document.getElementById('leaderboard');
+  lb.innerHTML = `
+    <div class="lb-header">答题成绩</div>
+    <div class="lb-row">
+      <div class="lb-rank">🥇</div>
+      <div class="lb-name">本次挑战</div>
+      <div class="lb-score">${state.score} 分</div>
+    </div>
+    <div class="lb-row">
+      <div class="lb-rank" style="font-size:11px;color:rgba(245,239,227,0.4)">满分</div>
+      <div class="lb-name" style="color:rgba(245,239,227,0.4); font-size:12px">全部答对</div>
+      <div class="lb-score" style="color:rgba(240,208,128,0.5)">${maxScore} 分</div>
+    </div>
+    <div class="lb-row">
+      <div class="lb-rank" style="font-size:11px;color:rgba(245,239,227,0.4)">正确率</div>
+      <div class="lb-name" style="color:rgba(245,239,227,0.4); font-size:12px"></div>
+      <div class="lb-score" style="color:rgba(240,208,128,0.7)">${pct}%</div>
+    </div>
+  `;
+
+  showScreen('allComplete');
+}
+
+function restartGame() {
+  state = {
+    currentLevel: 0, currentQuestion: 0, score: 0,
+    levelScores: new Array(10).fill(0),
+    levelCompleted: new Array(10).fill(false),
+    levelStars: new Array(10).fill(0),
+    correctCount: 0
+  };
+  saveState();
+  showScreen('home');
+}
+
+// ===== INIT =====
+loadState();
+updateHomeScore();
+</script>
+</body>
+</html>
